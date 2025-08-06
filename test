@@ -1,0 +1,17 @@
+`timescale 1ns/1ps
+module tb_float_add_8bit;
+    reg [7:0] a, b;
+    wire [7:0] sum;
+
+    float_add_8bit uut(a, b, sum);
+
+    initial begin
+        $dumpfile("float_add.vcd"); $dumpvars(0, tb_float_add_8bit);
+
+        a = 8'b010_10001; b = 8'b010_01111; #10;  // Add with same exponent
+        a = 8'b011_10000; b = 8'b010_01000; #10;  // Add with different exponents
+
+        $finish;
+    end
+endmodule
+
