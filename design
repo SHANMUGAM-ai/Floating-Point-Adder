@@ -1,0 +1,19 @@
+module float_add_8bit (
+    input [7:0] a, b,
+    output [7:0] sum
+);
+    wire [2:0] exp_a = a[7:5];
+    wire [2:0] exp_b = b[7:5];
+    wire [4:0] mant_a = {1'b1, a[4:0]};
+    wire [4:0] mant_b = {1'b1, b[4:0]};
+    wire [4:0] mant_result;
+    wire [2:0] exp_result;
+    wire [7:0] result;
+
+    assign {exp_result, mant_result} = 
+        (exp_a == exp_b) ? {exp_a, mant_a + mant_b} :
+        (exp_a > exp_b)  ? {exp_a, mant_a + (mant_b >> (exp_a - exp_b))} :
+                           {exp_b, mant_b + (mant_a >> (exp_b - exp_a))};
+
+    assign sum = {exp_result, mant_result[3:0]};
+endmodule
